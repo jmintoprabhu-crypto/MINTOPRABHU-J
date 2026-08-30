@@ -1,4 +1,4 @@
-<h1 align="center">Hi 👋, I'm Mintoprabhu J</h1>
+<h1 align="center">Hi 👋, I'm MINTOPRABHU J</h1>
 <h3 align="center">Electronics & Communication Engineering Student | RF & Antenna Design Enthusiast</h3>
 
 <p align="center">
