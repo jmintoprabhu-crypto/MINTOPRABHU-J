@@ -1,97 +1,149 @@
-<h1 align="center">Hi 👋, I'm MINTOPRABHU J</h1>
-<h3 align="center">Electronics & Communication Engineering Student | RF & Antenna Design Enthusiast</h3>
+% Compile with: pdflatex resume.tex (run TWICE) -- or use Overleaf.
+% Put your photo as "photo.jpg" in the same folder.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{calc}
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=2E9EF7&center=true&vCenter=true&width=600&lines=Antenna+Design+%7C+RF+%26+Microwave+Engineering;ANSYS+HFSS+%7C+MATLAB+%7C+Python;6G+Wireless+Communication+Research;Building+%26+Learning+Every+Day" alt="Typing SVG" />
-</p>
+\definecolor{navy}{HTML}{323B4C}
+\definecolor{sidebar}{HTML}{E6E6E6}
+\definecolor{textgrey}{HTML}{3A3A3A}
+\color{textgrey}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=12pt,itemsep=1pt,topsep=1pt,parsep=0pt}
 
----
+% ---------- helpers ----------
+\newcommand{\sideheading}[1]{%
+  \vspace{12pt}
+  {\color{navy}\bfseries\large\textls[150]{\MakeUppercase{#1}}}\\[-3pt]
+  {\color{navy}\rule{\linewidth}{0.8pt}}\\[4pt]}
 
-### 🚀 About Me
+\newcommand{\mainheading}[2]{%
+  \vspace{9pt}
+  \noindent\hspace{-26pt}\tikz[baseline=-0.6ex]\node[circle,fill=navy,text=white,inner sep=4.5pt]{\small #2};%
+  \hspace{8pt}{\color{navy}\bfseries\large\textls[150]{\MakeUppercase{#1}}}\\[-2pt]
+  {\color{navy}\rule{\linewidth}{0.8pt}}\\[3pt]}
 
-- 🎓 B.Tech in **Electronics and Communication Engineering**, CHRIST (Deemed to be University), Bengaluru (2024–2028)
-- 🔬 Former **Research Intern** at CHRIST University's RF & MW Research Lab — designed and simulated an **AMC-integrated microstrip antenna for 6G mid-band (7.2 GHz)** using ANSYS HFSS
-- 📄 Co-authored an **IEEE conference paper** on AMC-integrated antennas for 6G wireless communication
-- 📡 Interested in **antenna design, electromagnetics, metamaterials, and 6G wireless systems**
-- 🤝 Member, **IEEE Student Branch**, CHRIST (Deemed to be University)
-- 🌱 Currently exploring **Digital Design with Verilog** and data-driven engineering tools
-- 💬 Ask me about **antenna simulation, S11/VSWR analysis, radiation patterns, or impedance matching**
+% title, right-aligned text, subtitle, bullets
+\newcommand{\job}[4]{%
+  \vspace{4pt}\noindent
+  {\bfseries #1}\hfill #2\\
+  #3\\[1pt]
+  #4}
 
----
+% project entry: title, tools, bullets
+\newcommand{\pjob}[3]{%
+  \vspace{4pt}\noindent
+  {\bfseries #1}\hfill #2\\[1pt]
+  #3}
 
-### 🛠️ Tech Stack & Tools
+\newcommand{\contactline}[2]{{\color{navy}#1}\hspace{8pt}{\small #2}\\[6pt]}
 
-**RF / EM Simulation**
-<p>
-  <img src="https://img.shields.io/badge/ANSYS%20HFSS-FFB71B?style=for-the-badge&logo=ansys&logoColor=black" />
-  <img src="https://img.shields.io/badge/MATLAB-0076A8?style=for-the-badge&logo=mathworks&logoColor=white" />
-</p>
+\begin{document}
 
-**Languages**
-<p>
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black" />
-  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Verilog-CC0000?style=for-the-badge" />
-</p>
+% ---------- background shapes ----------
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[sidebar] (current page.north west) ++(0,-4.5) rectangle ($(current page.south west)+(6.2,0)$);
+  \fill[navy] (current page.north west) rectangle ($(current page.north east)+(0,-4.5)$);
+  \node[anchor=west,text=white,font=\fontsize{28}{30}\selectfont\bfseries] at ($(current page.north west)+(7.7,-1.7)$) {MINTOPRABHU J};
+  \node[anchor=west,text=white,font=\large] at ($(current page.north west)+(7.7,-2.8)$) {B.TECH ECE STUDENT | SEEKING INTERNSHIP};
 
-**Tools & Platforms**
-<p>
-  <img src="https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white" />
-  <img src="https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white" />
-  <img src="https://img.shields.io/badge/PowerPoint-B7472A?style=for-the-badge&logo=microsoft-powerpoint&logoColor=white" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-</p>
+  % photo (circle)
+  \IfFileExists{photo.jpg}{%
+    \begin{scope}
+      \clip ($(current page.north west)+(3.3,-3.3)$) circle (2.2);
+      \node at ($(current page.north west)+(3.3,-3.3)$) [yshift=-1.0cm] {\includegraphics[width=5.2cm]{photo.jpg}};
+    \end{scope}}{}
+  \draw[white,line width=3pt] ($(current page.north west)+(3.3,-3.3)$) circle (2.2);
+  % timeline line
+  \draw[navy,line width=0.8pt] ($(current page.north west)+(6.9,-5.9)$) -- ($(current page.south west)+(6.9,1.0)$);
+\end{tikzpicture}
 
-**Domain Knowledge**
-`RF & Microwave Engineering` `Antenna Design` `Artificial Magnetic Conductors (AMC)` `Microstrip Antennas` `Impedance Matching` `Surface Wave Suppression` `Parametric Optimization` `6G Wireless Communication`
+% ---------- left column ----------
+\hspace*{0.7cm}%
+\begin{minipage}[t]{5.4cm}
+  \vspace*{5.4cm}
+  \sideheading{Contact}
+  \contactline{\faPhone*}{+91 8754552445}
+  \contactline{\faEnvelope}{\href{mailto:mintoprabhu.j@gmail.com}{mintoprabhu.j@gmail.com}}
+  \contactline{\faLinkedin}{\href{https://www.linkedin.com/in/mintoprabhu-j}{\footnotesize\mbox{linkedin.com/in/mintoprabhu-j}}}
+  \contactline{\faGithub}{\href{https://github.com/jmintoprabhu-crypto/MINTOPRABHU-J}{\footnotesize\mbox{github.com/jmintoprabhu-crypto}}}
 
----
+  \sideheading{Skills}
+  \small
+  {\bfseries Programming}\\ C, C++, Python\\[4pt]
+  {\bfseries Hardware \& Embedded}\\ ESP32, Arduino, Sensor Integration, Relay Interfacing, Hardware Testing\\[4pt]
+  {\bfseries Engineering Tools}\\ ANSYS HFSS, MATLAB, Microsoft Excel\\[4pt]
+  {\bfseries Domains}\\ RF \& Microwave, Antenna Design, Embedded Systems, IoT
 
-### 📌 Featured Project
+  \sideheading{Certifications}
+  \footnotesize
+  \begin{itemize}[leftmargin=10pt,itemsep=2pt,topsep=0pt]
+    \item Python for Data Science, AI \& Development
+    \item Computer Vision App with Azure Cognitive Services
+    \item Project Management Foundations: Communication
+    \item Troubleshooting of Electronic Circuits through Computer-Aided Tools
+    \item Digital Design with Verilog -- NPTEL
+    \item Programming for Data Analytics -- L\&T EduTech
+  \end{itemize}
+\end{minipage}%
+\hspace{1.3cm}%
+% ---------- right column ----------
+\begin{minipage}[t]{11.5cm}
+  \vspace*{5.1cm}
+  \small
+  \mainheading{Profile}{\faUser}
+  \justifying
+  Third-year Electronics and Communication Engineering student with practical experience in RF and
+  microwave research, antenna design, embedded hardware development and IoT-based systems.
+  Experienced in ESP32 prototyping, sensor integration, hardware testing and antenna simulation using
+  ANSYS HFSS. Seeking an internship in Electronics, Embedded Systems or RF \& Microwave Engineering.
 
-#### 📡 AMC-Integrated Antenna for 6G Mid-Band Applications
-*ANSYS HFSS · May 2026 – Jul 2026*
-- Designed and simulated an Artificial Magnetic Conductor (AMC) integrated microstrip antenna for 6G mid-band (7.2 GHz) applications, optimizing radiation performance and impedance matching
-- Developed and analyzed AMC unit cells by varying spacing (10 mm, 20 mm, 30 mm) to improve gain, reduce back radiation, and suppress surface-wave losses
-- Evaluated S11, VSWR, Gain, Input Impedance, and Radiation Patterns via full-wave EM simulation
+  \mainheading{Education}{\faGraduationCap}
+  \noindent{\bfseries B.Tech -- Electronics and Communication Engineering}\hfill Jul 2024 -- May 2028\\
+  CHRIST (Deemed to be University), Bengaluru $|$ {\bfseries CGPA:} 7.13 / 10.0\\[4pt]
+  \noindent{\bfseries State Board, St. Mary's Matric Hr.Sec. School, Mettur Dam}\hfill 2022 -- 2024\\
+  Class XII: 67.83\% $|$ Class X: 69.6\%
 
-> 🔗 *Add a link to the repo, paper, or write-up here once available*
+  \mainheading{Internship}{\faBriefcase}
+  \job{Research Intern -- RF \& Microwave Research Lab}{May 2026}{CHRIST (Deemed to be University), Bengaluru}{%
+    \begin{itemize}
+      \item Contributed to research on an AMC-integrated antenna for 6G applications.
+      \item Designed a wheel antenna operating at 7.2 GHz using ANSYS HFSS.
+      \item Participated in antenna modelling and simulation; contributed to research paper preparation (conference submission pending).
+    \end{itemize}}
 
----
+  \mainheading{Projects}{\faLaptopCode}
+  \pjob{AMC-Integrated Antenna Design for 6G}{ANSYS HFSS}{%
+    \begin{itemize}
+      \item Team project on an AMC-integrated antenna; designed a 7.2 GHz wheel antenna and took part in modelling and simulation.
+    \end{itemize}}
+  \pjob{Real-Time Sign Language to Speech}{ESP32, Sensors}{%
+    \begin{itemize}
+      \item Hardware development and testing of a wearable translator using flex sensors and MPU6050 for gesture detection.
+      \item Built the mobile app for Bluetooth communication and output; helped develop the prototype and demo it to faculty.
+    \end{itemize}}
+  \pjob{Smart Classroom Automation System}{ESP32, Relays, Sensors}{%
+    \begin{itemize}
+      \item Built a prototype for automated classroom lighting and fan control, and worked on mobile app integration.
+    \end{itemize}}
 
-### 🎓 Certifications
+  \mainheading{Activities}{\faUsers}
+  \noindent{\bfseries IEEE Student Branch Member, CHRIST}\hfill Jan 2025 -- Dec 2025\\
+  Took part in IEEE technical events, workshops and seminars.\\[3pt]
+  \noindent{\bfseries IEEE Robotics \& Automation Hackathon (24 hrs)}\\
+  Independently developed the hardware and mechanical aspects of a terrain-adaptive robot.
+\end{minipage}
 
-- 🏅 Python for Data Science, AI and Development — IBM / Coursera *(Oct 2025)*
-- 🏅 Cloud Migration for Small Business Owners — AWS *(Oct 2025)*
-- 🏅 Programming for Data Analytics — L&T *(Mar 2026)*
-- 🏅 Digital Design with Verilog — NPTEL *(Apr 2026)*
-
----
-
-### 📊 GitHub Stats
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=mintoprabhu-j&show_icons=true&theme=tokyonight&hide_border=true" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=mintoprabhu-j&layout=compact&theme=tokyonight&hide_border=true" />
-</p>
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=mintoprabhu-j&theme=tokyonight&hide_border=true" />
-</p>
-
-> ⚠️ Replace `mintoprabhu-j` above with your actual GitHub username for the stats cards to render correctly.
-
----
-
-### 🌐 Connect with Me
-
-<p align="left">
-  <a href="https://www.linkedin.com/in/mintoprabhu-j/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="mailto:j.mintoprabhu@btech.christuniversity.in">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-</p>
-
-<p align="center"><i>🌱 Open to entry-level roles in RF/Antenna Design, Embedded Systems, and Electronics Engineering</i></p>
+\end{document}gn, Embedded Systems, and Electronics Engineering</i></p>
